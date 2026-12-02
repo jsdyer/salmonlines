@@ -48,10 +48,34 @@ def main():
                 waterway = "https://coolcode.ca/hiddenwater/#waterway=Yorkson+Creek"
                 assert page.locator("#water").get_attribute("href") == waterway
                 assert "reaches" in page.locator("#water").inner_text()
+                root = f"http://127.0.0.1:{server.server_port}/salmonlines/"
                 profile = browser.new_page()
                 profile.goto(page.locator("#profile-url").evaluate("a => a.href"))
                 mapped = profile.get_by_role("link", name="Explore mapped Yorkson Creek reaches in Hidden Water")
                 assert mapped.get_attribute("href") == "/hiddenwater/#waterway=Yorkson+Creek"
+                profile.goto(root + "series/46239-220/?year=1998#survey-strips")
+                assert profile.locator("#survey-read-year").inner_text() == "1998"
+                assert profile.locator(".strip-legacy .strip-value").inner_text() == "871,184"
+                profile.locator("#survey-year").focus()
+                profile.keyboard.press("ArrowRight")
+                assert profile.locator("#survey-read-year").inner_text() == "1999"
+                assert profile.locator(".strip-adult .strip-value").inner_text() == "314,416"
+                assert profile.locator(".strip-legacy .strip-value").inner_text() == "No estimate"
+                assert "year=1999" in profile.url
+                profile.reload()
+                assert profile.locator("#survey-year").input_value() == "1999"
+                profile.goto(root + "series/47954-54281/#survey-strips")
+                profile.set_viewport_size({"width": 360, "height": 800})
+                profile.locator(".survey-strip svg").first.click(position={"x": 1, "y": 12})
+                assert profile.locator("#survey-year").input_value() == "2015"
+                assert profile.locator(".strip-adult .strip-value").inner_text() == "137"
+                assert profile.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                static = browser.new_page(java_script_enabled=False)
+                static.goto(root + "series/47954-54281/#survey-strips")
+                assert static.locator(".strip-adult .strip-value").inner_text() == "191"
+                assert static.locator(".survey-strip svg").count() == 4
+                assert static.locator(".strips-control").is_hidden()
+                static.close()
                 profile.close()
                 page.locator("#compare-panel summary").click()
                 page.locator("#compare-search").fill("Nathan Creek")

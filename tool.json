@@ -1,7 +1,7 @@
 {
   "id": "salmonlines",
   "title": "Salmon Lines",
-  "description": "Read annual Pacific salmon returns for a river, compare spawning estimates and inspect survey records.",
+  "description": "Explore Pacific salmon returns by river and population. Compare four DFO spawning measures year by year and inspect the survey behind an estimate.",
   "category": "explorers",
   "tags": [
     "British Columbia",

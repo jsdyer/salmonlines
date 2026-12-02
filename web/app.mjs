@@ -116,8 +116,14 @@ function display() {
   $('title').textContent=selected.name;
   $('identity').textContent='Population '+selected.id.split('-')[0]+' · Waterbody '+selected.id.split('-')[1]+' · DFO subdistrict '+(selected.area||'unknown')+(selected.run?' · Run '+selected.run:'');
   $('profile-link').hidden=!selected.hasProfile;
-  if(selected.hasProfile) $('profile-url').href='./series/'+selected.id+'/';
-  else $('profile-url').removeAttribute('href');
+  if (selected.hasProfile) {
+    const profile = './series/' + selected.id + '/';
+    $('profile-url').href = profile;
+    $('strips-url').href = profile + '#survey-strips';
+  } else {
+    $('profile-url').removeAttribute('href');
+    $('strips-url').removeAttribute('href');
+  }
   $('definition').textContent=metrics[pos-1].note;
   $('legend').replaceChildren(...active.map(({item},i)=>{const n=elem('span',item.name);n.className='key'+(i?' second':'');return n;}));
   $('river-reading').replaceChildren(...active.map(({item,records}) => {

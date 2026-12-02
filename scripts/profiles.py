@@ -7,6 +7,8 @@ import re
 from urllib.parse import urlencode
 from xml.etree import ElementTree as ET
 
+from survey_strips import survey_strips
+
 MIN_YEARS = 10
 MEASURES = (
     ("adult", "Natural adult spawners", "The estimate covers adults spawning naturally. DFO records early-maturing jacks separately."),
@@ -87,6 +89,8 @@ def profile_body(item, rows, series, pos, source, app, siblings):
     if last_observation[0] != latest[0]:
         body += (f'<p>The most recent survey row is for {last_observation[0]}. It has no numerical estimate '
                  'for this measure.</p>')
+
+    body += survey_strips(rows, MEASURES, source, name, number)
 
     # Show recent actual records, retaining the two comparison years if recent observations have gaps.
     selected_years = {r[0] for r in rows[-8:]} | {latest[0], previous[0]}
