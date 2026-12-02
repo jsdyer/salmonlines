@@ -62,6 +62,7 @@ body[data-tool-id] .mast h1{font-size:clamp(2.65rem,5vw,4.5rem)}
 body[data-tool-id] .emblem{width:4.5rem;height:4.5rem;font-size:5rem}
 .presets button[aria-pressed=true]{background:var(--green);color:white}
 .presets a{font-size:.86rem;font-weight:650}
+.river-picker{display:none}
 @media(min-width:761px){.presets a{display:none}}
 #finder{scroll-margin-block:1rem}
 .plot-heading{display:flex;justify-content:space-between;align-items:baseline;gap:.4rem 1rem;flex-wrap:wrap;margin:.55rem 0 .3rem;font-size:.83rem}
@@ -86,11 +87,14 @@ body[data-tool-id] .emblem{width:4.5rem;height:4.5rem;font-size:5rem}
   #plot{min-height:0}
 }
 @media(max-width:520px){
+  body[data-tool-id] header{padding-block:.65rem;font-size:.8rem;align-items:center}
   body[data-tool-id] header a:first-child{white-space:nowrap}
   #plot svg text{font-size:18px}
   #season-rows dl{grid-template-columns:repeat(2,minmax(0,1fr))}
   .mast p:last-child{font-size:1rem}
-  .presets{gap:.35rem .5rem;padding:.6rem 0}
-  .presets strong{flex-basis:100%}
-  .presets button{padding:.28rem .45rem}
+  .presets{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:.5rem;padding:.55rem 0}
+  .presets > strong,.presets button{display:none}
+  .river-picker{display:block;margin:0}
+  .river-picker select{padding:.32rem .2rem}
+  .presets a{justify-self:end;font-size:.8rem}
 }

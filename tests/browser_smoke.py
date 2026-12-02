@@ -50,13 +50,15 @@ def main():
                 page.goto(f"http://127.0.0.1:{server.server_port}/salmonlines/")
                 page.locator("#history").wait_for(state="visible")
                 plot_box = page.locator("#plot").bounding_box()
-                assert plot_box["y"] + plot_box["height"] < 800
+                assert plot_box["y"] + plot_box["height"] < 800, plot_box
                 assert page.locator("#finder").bounding_box()["y"] > plot_box["y"] + plot_box["height"]
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 page.locator("#plot svg").click(position={"x": 1, "y": 15})
                 assert page.locator("#survey-season").input_value() == page.locator("#survey-season").get_attribute("min")
                 page.locator("#period").select_option("all")
                 page.wait_for_function("document.querySelector('#survey-season').min === '1938'")
+                page.locator("#river-picker").select_option("nathan")
+                page.wait_for_function("document.querySelector('#title').textContent.includes('Nathan Creek')")
                 page.set_viewport_size({"width": 1280, "height": 1000})
                 page.locator('[data-preset="chilliwack"]').click()
                 page.locator("#crossing-note").wait_for(state="visible")

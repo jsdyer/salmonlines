@@ -63,12 +63,24 @@ function choose(id, second='', metric) {
   if(comparison===selected||comparison?.species!==selected.species) comparison=null;
   if(metric && metrics.some(m=>m.key===metric)) $('metric').value=metric;
   $('compare-search').value='';
+  $('river-picker').value='';
   for (const button of document.querySelectorAll('[data-preset]')) {
-    button.setAttribute('aria-pressed', String(presets[button.dataset.preset].id === selected.id));
+    const current = presets[button.dataset.preset].id === selected.id;
+    button.setAttribute('aria-pressed', String(current));
+    if (current) $('river-picker').value=button.dataset.preset;
   }
   comparisonOptions();
   filterList();
   return update();
+}
+function choosePreset(key) {
+  const preset = presets[key];
+  if (!preset) return;
+  $('search').value = byId.get(preset.id).water;
+  $('species').value = '';
+  $('area').value = '';
+  $('period').value = key === 'adams' ? '25' : 'all';
+  choose(preset.id, '', preset.metric);
 }
 function urlForView() {
   const params=new URLSearchParams({series:selected.id,measure:$('metric').value,period:$('period').value});
@@ -253,11 +265,10 @@ async function start() {
   $('compare-search').oninput=comparisonOptions;
   $('compare').onchange=()=>{comparison=byId.get($('compare').value)||null;update();};
   for(const button of document.querySelectorAll('[data-preset]')) {
-    button.onclick=()=>{
-      const preset=presets[button.dataset.preset];
-      $('search').value=byId.get(preset.id).water;$('species').value='';$('area').value='';$('period').value=button.dataset.preset==='adams'?'25':'all';choose(preset.id,'',preset.metric);
-    };
+    $('river-picker').add(new Option(button.textContent,button.dataset.preset));
+    button.onclick=()=>choosePreset(button.dataset.preset);
   }
+  $('river-picker').onchange=event=>choosePreset(event.target.value);
   $('share').onclick=async()=>{
     const url=urlForView().href;
     try {await navigator.clipboard.writeText(url);$('action-status').value='View link copied.';}
