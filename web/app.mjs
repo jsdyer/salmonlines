@@ -117,11 +117,11 @@ function renderChart() {
   for(let i=0;i<5;i++) {
     const value=maximum*i/4;
     chart.append(svgNode('line',{x1:left,x2:width-right,y1:y(value),y2:y(value),stroke:'#dbe1d8'}));
-    const tick=new Intl.NumberFormat('en-CA',{notation:'compact',maximumFractionDigits:2}).format(value);
+    const tick=new Intl.NumberFormat('en-CA',{notation:'compact',maximumSignificantDigits:3}).format(value);
     chart.append(svgNode('text',{x:left-9,y:y(value)+4,'text-anchor':'end',fill:'#48625b','font-size':13},tick));
   }
   const yearTicks=new Set(Array.from({length:Math.min(6,years.length)},(_,i)=>years[Math.round(i*(years.length-1)/Math.max(1,Math.min(6,years.length)-1))]));
-  for(const year of yearTicks) chart.append(svgNode('text',{x:x(year),y:height-12,'text-anchor':'middle',fill:'#48625b','font-size':13},year));
+  for(const year of yearTicks) chart.append(svgNode('text',{x:x(year),y:height-12,'text-anchor':year===years.at(-1)?'end':'middle',fill:'#48625b','font-size':13},year));
   points.forEach((values,i)=>{
     for(const segment of continuousRuns(values)) {
       const coords=segment.map(([year,value])=>x(year)+','+y(value)).join(' ');
