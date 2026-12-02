@@ -211,3 +211,7 @@ def publish_profiles(stage, tool, source):
         ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = url
     ET.indent(sitemap)
     ET.ElementTree(sitemap).write(stage / "sitemap.xml", encoding="utf-8", xml_declaration=True)
+    featured = "46239-220"
+    if featured in eligible:
+        return survey_strips(records[featured][0], MEASURES, source, eligible[featured][1], number, interactive=False)
+    return ""

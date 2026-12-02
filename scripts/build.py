@@ -81,9 +81,9 @@ def build(root=ROOT):
         for name in files:
             with gzip.open(snapshot / (name + ".gz"), "rb") as packed, (data / name).open("wb") as unpacked:
                 shutil.copyfileobj(packed, unpacked)
-        publish_profiles(stage, tool, source)
+        default_chart = publish_profiles(stage, tool, source)
         index = stage / "index.html"
-        page = index.read_text(encoding="utf-8")
+        page = index.read_text(encoding="utf-8").replace("<!-- DEFAULT_SURVEY -->", default_chart)
         for token, key in {"TITLE": "title", "DESCRIPTION": "description", "TOOL_ID": "id", "SOURCE_URL": "source"}.items():
             placeholder = "{{" + token + "}}"
             if placeholder not in page:

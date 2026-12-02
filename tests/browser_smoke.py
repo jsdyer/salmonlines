@@ -36,6 +36,28 @@ def main():
                 assert "natural adult spawners" in page.locator("#river-reading").inner_text().lower()
                 assert "fish in" in page.locator("#river-reading").inner_text()
                 assert page.locator("#plot circle").count() > 0
+                assert page.locator("#plot").bounding_box()["y"] < 650
+                page.locator("#survey-season").fill("2012")
+                assert page.locator("#season-rows dd").all_text_contents() == ["0", "0", "No estimate", "No estimate"]
+                assert "year=2012" in page.url
+                page.reload()
+                page.locator("#history").wait_for(state="visible")
+                assert page.locator("#survey-season").input_value() == "2012"
+                page.locator("#survey-season").focus()
+                page.keyboard.press("ArrowRight")
+                assert page.locator("#season-label").inner_text() == "2013"
+                page.set_viewport_size({"width": 360, "height": 800})
+                page.goto(f"http://127.0.0.1:{server.server_port}/salmonlines/")
+                page.locator("#history").wait_for(state="visible")
+                plot_box = page.locator("#plot").bounding_box()
+                assert plot_box["y"] + plot_box["height"] < 800
+                assert page.locator("#finder").bounding_box()["y"] > plot_box["y"] + plot_box["height"]
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.locator("#plot svg").click(position={"x": 1, "y": 15})
+                assert page.locator("#survey-season").input_value() == page.locator("#survey-season").get_attribute("min")
+                page.locator("#period").select_option("all")
+                page.wait_for_function("document.querySelector('#survey-season').min === '1938'")
+                page.set_viewport_size({"width": 1280, "height": 1000})
                 page.locator('[data-preset="chilliwack"]').click()
                 page.locator("#crossing-note").wait_for(state="visible")
                 assert "latest published year" in page.locator("#crossing-years").inner_text()
@@ -44,6 +66,8 @@ def main():
                 page.locator('[data-preset="yorkson"]').click()
                 page.wait_for_function("document.querySelector('#title').textContent.includes('Yorkson')")
                 assert page.locator("#metric").input_value() == "legacy"
+                page.locator("#survey-season").fill("1988")
+                assert "No DFO survey row" in page.locator("#season-rows").inner_text()
                 assert page.locator("#water").is_visible()
                 waterway = "https://coolcode.ca/hiddenwater/#waterway=Yorkson+Creek"
                 assert page.locator("#water").get_attribute("href") == waterway
@@ -71,6 +95,9 @@ def main():
                 assert profile.locator(".strip-adult .strip-value").inner_text() == "137"
                 assert profile.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 static = browser.new_page(java_script_enabled=False)
+                static.goto(root)
+                assert static.locator(".survey-strip svg").count() == 4
+                assert "Adams River" in static.locator(".strips-place").inner_text()
                 static.goto(root + "series/47954-54281/#survey-strips")
                 assert static.locator(".strip-adult .strip-value").inner_text() == "191"
                 assert static.locator(".survey-strip svg").count() == 4
@@ -81,6 +108,7 @@ def main():
                 page.locator("#compare-search").fill("Nathan Creek")
                 page.locator("#compare").select_option("47988-31")
                 page.wait_for_function("document.querySelectorAll('#legend .key').length === 2")
+                assert page.locator("#season-rows > div").count() == 2
                 assert "compare=47988-31" in page.url
                 page.reload()
                 page.wait_for_function("document.querySelectorAll('#legend .key').length === 2")
