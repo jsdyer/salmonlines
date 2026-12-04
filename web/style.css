@@ -98,3 +98,19 @@ body[data-tool-id] .emblem{width:4.5rem;height:4.5rem;font-size:5rem}
   .river-picker select{padding:.32rem .2rem}
   .presets a{justify-self:end;font-size:.8rem}
 }
+
+header{flex-wrap:wrap}
+.rank-link{background:var(--green);color:white;border-radius:.32rem;padding:.53rem .85rem;text-decoration:none;font-weight:650}
+#rank-controls:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.85rem;background:var(--soft);padding:1rem}
+#rank-controls label{font-weight:650}
+#leaders ol{padding-left:1.7rem}
+#leaders ol:has(strong){list-style:none;padding:0}
+#leaders li:has(strong){margin:0;border-top:1px solid var(--rule)}
+#leaders a:has(strong){display:grid;grid-template-columns:1fr auto;gap:.4rem;padding:.85rem .4rem;text-decoration:none}
+#leaders a:hover strong{text-decoration:underline}
+#leaders a:hover{background:var(--soft)}
+#leaders b{font-variant-numeric:tabular-nums;color:var(--salmon)}
+#leaders span,#leaders small{grid-column:1/-1}
+#leaders span{height:.48rem;background:var(--salmon);border-radius:.15rem}
+#leaders small{color:var(--ink)}
+@media(max-width:620px){#leaders a:has(strong){grid-template-columns:1fr}}

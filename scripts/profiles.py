@@ -148,10 +148,58 @@ def profile_body(item, rows, series, pos, source, app, siblings):
     return intro, body
 
 
+def publish_rankings(stage, app, source, index, estimates):
+    """One sparse file per measure keeps missing observations out of the ranking."""
+    for (key, _, _), series in zip(MEASURES, estimates):
+        (stage / "data" / f"rank-{key}.json").write_text(json.dumps(series, separators=(",", ":")))
+    names = {item[0]: item[1] for item in index}
+    peaks = sorted(((max((value, year) for year, value in pairs), identity)
+                    for identity, pairs in estimates[0].items()),
+                   key=lambda p: (-p[0][0], names[p[1]], p[1]))
+    leaders = []
+    for i, ((value, year), identity) in enumerate(peaks[:10]):
+        if i == 0 or value != peaks[i - 1][0][0]:
+            rank = i + 1
+        href = explorer("../", identity, 1) + f"&year={year}"
+        leaders.append(f'<li value="{rank}">{link(href, names[identity])} · {number(value)} in {year}</li>')
+    body = f"""<p>Choose a population to open its survey in the year shown. Try
+    <a href="#species=Sockeye">sockeye peaks</a>,
+    <a href="#measure=river">total returns to river</a> or
+    <a href="#year={source['years'][1]}">the last year in the file ({source['years'][1]})</a>.</p>
+    <div id="rank-controls" hidden>
+    <label>DFO measure<select id="measure"></select></label>
+    <label>Which estimate?<select id="year"></select></label>
+    <label>Species<select id="species"><option value="">All species</option></select></label>
+    <label>DFO subdistrict<select id="area"><option value="">All subdistricts</option></select></label>
+    <label>River, population or ID<input type="search" id="query" placeholder="Try Adams River"></label>
+    <label>Sort by<select id="order"><option value="high">Largest first</option><option value="low">Smallest first</option>
+    <option value="name">Population A–Z</option><option value="coverage">Most years measured</option></select></label>
+    <a href="./">Reset rankings</a></div>
+    <p id="basis"></p><p id="summary" role="status"></p>
+    <div id="leaders"><h2>Largest natural adult spawner estimates</h2><ol>{''.join(leaders)}</ol></div>
+    <button id="more" hidden>Show more populations</button>
+    <h2>How to read the rankings</h2>
+    <p>Each entry covers one DFO population and waterbody. Some cover an entire river system, others a single creek.
+    Sites can overlap, so avoid adding them together. For a closer comparison, choose one species, subdistrict and year.
+    Even then, survey methods and effort can differ.</p>
+    <p>Peak uses the highest annual estimate, showing the most recent year in a tie. Longer records have more chances
+    to capture a large run. Latest uses each series’ last numerical estimate, which may be decades old.
+    A single year includes only series with a number that season. Recent coverage may be sparse.
+    Zeros count. Blank values stay out. Equal estimates share a rank, with the largest ranked first regardless of sort order.</p>
+    <p>DFO NuSEDS · edition {escape(source['edition'])} · analysis years {source['years'][0]}–{source['years'][1]} ·
+    {link(CATALOGUE, 'Catalogue and data dictionary')} · {link(source['url'], 'Original CSV')} ·
+    {link(LICENCE, 'Open Government Licence – Canada')}</p>
+    <script type="module" src="../rankings.mjs"></script>"""
+    return write_page(stage, "rankings", "Biggest Pacific salmon returns by river and year",
+                      "Rank DFO estimates by population. Find record spawning seasons, compare a single year or see the latest estimate for each run.",
+                      body, [(app, "Salmon Lines explorer"), ("../series/", "Population profiles")], app)
+
+
 def publish_profiles(stage, tool, source):
     app = tool["url"]
     data = stage / "data"
     index = json.loads((data / "index.json").read_text())
+    estimates = [{} for _ in MEASURES]
     records = {}
     eligible = {}
     by_feature = defaultdict(list)
@@ -159,6 +207,9 @@ def publish_profiles(stage, tool, source):
     for shard in range(source["shards"]):
         for identity, rows in json.loads((data / f"observations-{shard}.json").read_text()).items():
             values = metrics_for(rows)
+            for pos, observations in values.items():
+                if observations:
+                    estimates[pos - 1][identity] = [[r[0], r[pos]] for r in observations]
             position = main_measure(values)
             if position is not None:
                 records[identity] = (rows, values, position)
@@ -179,7 +230,7 @@ def publish_profiles(stage, tool, source):
     (data / "index.json").write_text(json.dumps(browser_index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     directory = "series"
-    nav_root = [(app, "Salmon Lines explorer")]
+    nav_root = [(app, "Salmon Lines explorer"), (app + "rankings/", "Rank salmon returns")]
     nav_directory = [*nav_root, (app + directory + "/", "Population profiles")]
     listing = '<ul>' + ''.join('<li>' + link('./' + species_path(sp).split('/')[1] + '/', f"{sp} · {len(items):,}") + '</li>'
                                for sp, items in sorted(by_species.items())) + '</ul>'
@@ -206,6 +257,7 @@ def publish_profiles(stage, tool, source):
         title = item[1] + " estimates · " + identity
         nav = [*nav_directory, ('../' + species_path(item[3]).split('/')[1] + '/', item[3] + ' populations')]
         urls.append(write_page(stage, directory + '/' + identity, title, intro, body, nav, app))
+    urls.append(publish_rankings(stage, app, source, index, estimates))
     sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for url in urls:
         ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = url

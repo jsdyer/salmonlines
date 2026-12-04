@@ -1,7 +1,7 @@
 {
   "id": "salmonlines",
   "title": "Salmon Lines",
-  "description": "Explore Pacific salmon returns by river and population. Compare four DFO spawning measures year by year and inspect the survey behind an estimate.",
+  "description": "Rank Pacific salmon returns by river, species and year. Compare peak or recent DFO estimates and open the survey behind each number.",
   "category": "explorers",
   "tags": [
     "British Columbia",
@@ -10,6 +10,7 @@
     "rivers",
     "NuSEDS",
     "escapement",
+    "salmon rankings",
     "spawning",
     "Fraser"
   ],

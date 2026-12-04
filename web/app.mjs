@@ -198,6 +198,29 @@ function yearRows() {
     return {item,year,value:row?.[pos]??null,presence:row?(source.presence[row[5]]||'Unspecified'):'No source row',method:row?(source.methods[row[6]]||''):'',hasRow:!!row};
   }));
 }
+function jumpTo(year) {
+  inspect(year);
+  window.history.replaceState(null,'',urlForView());
+  $('survey-season').focus();
+}
+function renderTable() {
+  $('table-head').replaceChildren();
+  const headers=elem('tr');for(const h of ['Year','Population','Estimate','Adult presence','Survey methods']) headers.append(elem('th',h));$('table-head').append(headers);
+  const rows=yearRows();
+  const order=$('row-sort').value;
+  if (order!=='year') rows.sort((a,b)=>a.value===null ? Number(b.value!==null) :
+    b.value===null ? -1 : (order==='high' ? b.value-a.value : a.value-b.value));
+  $('table-body').replaceChildren(...rows.map(row=>{
+    const tr=elem('tr');
+    const cell=elem('td');
+    const button=elem('button',row.year);
+    button.onclick=()=>jumpTo(row.year);
+    cell.append(button);
+    tr.append(cell);
+    for(const val of [row.item.name,row.value===null?'—':number.format(row.value),row.presence,row.method||'—']) tr.append(elem('td',val));
+    return tr;
+  }));
+}
 function display() {
   const pos=metricPosition();
   years=yearsFor(active.map(s=>Array.from(s.records.values())),$('period').value,source.years[1]);
@@ -222,7 +245,12 @@ function display() {
     const previous = values.at(-2);
     let reading = item.name + ' · ' + metrics[pos-1].name + '. DFO’s latest estimate in this view is ' + number.format(records.get(last)[pos]) + ' fish in ' + last + '.';
     if (previous !== undefined) reading += ' Its preceding published estimate was ' + number.format(records.get(previous)[pos]) + ' in ' + previous + '.';
-    return elem('p', reading);
+    const peak=values.reduce((a,b)=>records.get(b)[pos]>=records.get(a)[pos]?b:a);
+    const button=elem('button','Inspect peak in this view · '+number.format(records.get(peak)[pos])+' in '+peak);
+    button.onclick=()=>jumpTo(peak);
+    const paragraph=elem('p',reading+' ');
+    paragraph.append(button);
+    return paragraph;
   }));
   renderChart();
   $('survey-season').min = years[0];
@@ -230,13 +258,7 @@ function display() {
   if (!years.includes(inspectedYear)) inspectedYear = years.findLast(year => active[0].records.get(year)?.[pos] != null) ?? years.at(-1);
   inspect(inspectedYear);
   $('coverage').textContent=active.map(({item,records})=>number.format(years.filter(year=>records.get(year)?.[pos]!=null).length)+' of '+years.length+' years have numerical estimates for '+item.name).join('. ')+'.';
-  $('table-head').replaceChildren();
-  const headers=elem('tr');for(const h of ['Year','Population','Estimate','Adult presence','Survey methods']) headers.append(elem('th',h));$('table-head').append(headers);
-  $('table-body').replaceChildren(...yearRows().map(row=>{
-    const tr=elem('tr');
-    for(const val of [row.year,row.item.name,row.value===null?'—':number.format(row.value),row.presence,row.method||'—']) tr.append(elem('td',val));
-    return tr;
-  }));
+  renderTable();
   const showCrossing = selected.id === '46982-62';
   $('crossing-note').hidden = !showCrossing;
   if (showCrossing) {
@@ -272,6 +294,7 @@ async function start() {
     for(const val of values) $(id).add(new Option(val,val));
     $(id).onchange=resetList;
   }
+  $('row-sort').onchange=renderTable;
   $('search').oninput=resetList;
   $('previous-results').onclick=()=>changePage(-1);
   $('next-results').onclick=()=>changePage(1);

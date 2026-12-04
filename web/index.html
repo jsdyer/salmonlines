@@ -1,19 +1,19 @@
 <!doctype html>
 <html lang="en-CA">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pacific Salmon Returns by River &amp; Population · CoolCode</title><meta name="description" content="{{DESCRIPTION}}">
+<title>Pacific Salmon Returns, Rankings &amp; River Records · CoolCode</title><meta name="description" content="{{DESCRIPTION}}">
 <meta name="theme-color" content="#183f3d"><link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <noscript><style>.presets,.desk{display:none}</style></noscript>
 </head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to explorer</a>
-<header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="./series/">Population profiles</a><a href="#sources">Data &amp; methods</a></header>
+<header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="./rankings/">Biggest returns</a><a href="./series/">Population profiles</a><a href="#sources">Data &amp; methods</a></header>
 <div class="mast"><div><p class="kicker">DFO Pacific Region · NuSEDS</p><h1>{{TITLE}}</h1>
 <p>How many salmon came back to spawn? Explore DFO’s estimates by river and year.</p></div>
 <div class="emblem" aria-hidden="true">≋</div></div>
 <main id="main">
 <noscript><!-- DEFAULT_SURVEY --><p><a href="./series/">Browse population profiles and survey charts</a></p></noscript>
-<div class="presets"><strong>Explore a river</strong><button data-preset="adams">Adams River sockeye</button><button data-preset="yorkson">Yorkson Creek coho</button><button data-preset="nathan">Nathan Creek coho</button><button data-preset="chilliwack">Chilliwack River coho</button><label class="river-picker">Explore a river<select id="river-picker"><option value="" disabled>Another population</option></select></label><a href="#finder">Find another population</a></div>
+<div class="presets"><a class="rank-link" href="./rankings/">Rank salmon returns →</a><strong>Explore a river</strong><button data-preset="adams">Adams River sockeye</button><button data-preset="yorkson">Yorkson Creek coho</button><button data-preset="nathan">Nathan Creek coho</button><button data-preset="chilliwack">Chilliwack River coho</button><label class="river-picker">Explore a river<select id="river-picker"><option value="" disabled>Another population</option></select></label><a href="#finder">Find another population</a></div>
 <div class="desk">
 
 <section class="view" aria-label="Interactive annual returns"><p id="link-warning" role="status" hidden></p><p id="status" role="status">Loading the DFO population index…</p>
@@ -29,7 +29,7 @@
 <p class="meta" id="identity"></p><p id="profile-link" hidden><a id="profile-url">Read this population’s published profile</a> · <a id="strips-url">Compare its four survey measures over time</a></p>
 <div class="action"><button id="share">Copy view link</button><button id="export">Export displayed years (CSV)</button><a id="water" hidden href="https://coolcode.ca/hiddenwater/#waterway=Yorkson+Creek">Explore mapped Yorkson Creek reaches in Hidden Water ↗</a></div><output id="action-status"></output>
 <aside id="crossing-note" class="measure-note" hidden><h3>A crossing in this watershed</h3><p>The province recorded a fish-passage repair at Chilliwack Bench Forest Service Road in 2016. The project report identifies cutthroat trout and possible coho use. These DFO estimates cover the Chilliwack River population. <span id="crossing-years"></span></p><a href="https://coolcode.ca/hiddenwater/#crossing-1474">Follow the assessment and repair in Hidden Water ↗</a></aside>
-<details id="records"><summary>Year-by-year source records</summary><div class="table-wrap"><table><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div></details>
+<details id="records"><summary>Year-by-year source records</summary><label>Sort survey rows<select id="row-sort"><option value="year">Newest year first</option><option value="high">Largest estimate first</option><option value="low">Smallest estimate first</option></select></label><div class="table-wrap"><table><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div></details>
 </div></section>
 <aside id="finder" class="finder"><h2>Find a population</h2>
 <label for="search">Waterbody or population</label><input id="search" type="search" placeholder="Try Nicomekl or a population ID">

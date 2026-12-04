@@ -164,6 +164,24 @@ def main():
                 assert page.locator("#title").bounding_box()["y"] < 350
                 page.locator("#profile-url").click()
                 assert page.url == root + "series/46982-62/"
+                page.goto(root + "rankings/#species=Sockeye")
+                page.locator("#rank-controls").wait_for(state="visible")
+                page.locator("#query").fill("46239-220")
+                first = page.locator("#leaders li a").first
+                first.wait_for()
+                year = parse_qs(urlsplit(first.get_attribute("href")).fragment)["year"][0]
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                page.reload()
+                page.locator("#rank-controls").wait_for(state="visible")
+                assert page.locator("#query").input_value() == "46239-220"
+                first.click()
+                page.locator("#history").wait_for(state="visible")
+                assert page.locator("#survey-season").input_value() == year
+                page.locator("#records summary").click()
+                page.locator("#row-sort").select_option("high")
+                page.locator("#table-body button").first.click()
+                page.locator("#river-reading button").first.click()
+                assert page.locator("#survey-season").input_value() == year
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: river search, chart, comparison, deep link, export and mobile layout")

@@ -38,3 +38,27 @@ export function continuousRuns(points) {
 export function csv(rows) {
   return rows.map(row=>row.map(value=>'"'+String(value??'').replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
 }
+
+// Each pair is a numerical estimate. Retain zero and give equal values equal ranks.
+export function ranked(items, observations, season='peak', order='high') {
+  const rows=[];
+  for (const item of items) {
+    const pairs=observations[item.id];
+    if (!pairs?.length) continue;
+    let chosen;
+    for (const pair of pairs) {
+      const [year,value]=pair;
+      if (!Number.isFinite(value)) continue;
+      if (season==='peak' ? !chosen || value>chosen[1] || (value===chosen[1] && year>chosen[0])
+          : season==='latest' ? !chosen || year>chosen[0] : year===Number(season)) chosen=pair;
+    }
+    if (chosen) rows.push({...item,year:chosen[0],value:chosen[1],count:pairs.length});
+  }
+  const byName=(a,b)=>a.name.localeCompare(b.name)||a.id.localeCompare(b.id);
+  rows.sort((a,b)=>b.value-a.value || byName(a,b));
+  rows.forEach((row,i)=>{row.rank=i && row.value===rows[i-1].value ? rows[i-1].rank : i+1;});
+  if (order==='low') rows.sort((a,b)=>a.value-b.value);
+  if (order==='name') rows.sort(byName);
+  if (order==='coverage') rows.sort((a,b)=>b.count-a.count);
+  return rows;
+}
