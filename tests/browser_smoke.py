@@ -3,6 +3,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
+import csv
 import os
 import shutil
 import tempfile
@@ -32,6 +33,21 @@ def main():
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.goto(f"http://127.0.0.1:{server.server_port}/salmonlines/")
                 page.locator("#history").wait_for(state="visible")
+                first = page.locator("#results button").first.inner_text()
+                page.locator("#next-results").click()
+                assert page.locator("#results button").first.inner_text() != first
+                assert "46–90" in page.locator("#matches").inner_text()
+                page.locator("#previous-results").click()
+                assert page.locator("#results button").first.inner_text() == first
+                page.evaluate("location.hash='series=missing&measure=missing&compare=missing&year=1880'")
+                page.locator("#link-warning").wait_for()
+                assert "default population" in page.locator("#link-warning").inner_text()
+                page.evaluate("location.hash='series=47959-26&measure=legacy&period=all&year=1988'")
+                page.wait_for_function("document.querySelector('#title').textContent.includes('Yorkson')")
+                assert page.locator("#link-warning").is_hidden()
+                assert page.locator("#survey-season").input_value() == "1988"
+                page.evaluate("location.hash='series=46239-220&measure=adult&period=25'")
+                page.wait_for_function("document.querySelector('#title').textContent.includes('Adams River')")
                 assert "Adams River" in page.locator("#title").inner_text()
                 assert "natural adult spawners" in page.locator("#river-reading").inner_text().lower()
                 assert "fish in" in page.locator("#river-reading").inner_text()
@@ -119,6 +135,12 @@ def main():
                 with page.expect_download() as exported:
                     page.locator("#export").click()
                 assert exported.value.suggested_filename.endswith(".csv")
+                with open(exported.value.path(), encoding="utf-8", newline="") as source:
+                    rows = list(csv.DictReader(source))
+                assert len(rows) == page.locator("#table-body tr").count()
+                assert {row["population_id"] for row in rows} == {"47959", "47988"}
+                absent = next(row for row in rows if row["population_id"] == "47959" and row["analysis_year"] == "1988")
+                assert absent["estimate"] == "" and absent["source_row"] == "false"
                 page.locator("#search").fill("not-a-real-waterbody")
                 assert "No matching" in page.locator("#matches").inner_text()
                 page.locator('[data-preset="adams"]').click()

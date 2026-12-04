@@ -13,8 +13,9 @@ const svgNode=(type,attrs,text) => {
 const colours=['#1d5850','#a43e29'];
 let index=[], byId=new Map(), source, selected, comparison, active=[], years=[], version=0;
 const cache=new Map();
-const view=new URLSearchParams(location.hash.slice(1));
-let inspectedYear = /^\d{4}$/.test(view.get('year')) ? Number(view.get('year')) : null;
+let inspectedYear = null;
+const pageSize = 45;
+let offset = 0;
 const metricPosition=()=>1+metrics.findIndex(item=>item.key===$('metric').value);
 const chartLeft = 64, chartRight = 651;
 const xForYear = year => chartLeft + (years.length === 1 ? .5 : (year-years[0])/(years.length-1)) * (chartRight-chartLeft);
@@ -33,8 +34,11 @@ async function history(item) {
 }
 function filterList() {
   const matches=matching(index,$('search').value,$('species').value,$('area').value);
-  $('matches').textContent=matches.length ? number.format(matches.length)+' matches'+(matches.length>45?' · first 45 shown':'') : 'No matching populations. Try another river, species or subdistrict.';
-  $('results').replaceChildren(...matches.slice(0,45).map(item=>{
+  if (offset >= matches.length) offset = 0;
+  $('previous-results').hidden = offset === 0;
+  $('next-results').hidden = offset + pageSize >= matches.length;
+  $('matches').textContent=matches.length ? number.format(matches.length)+' matches'+(matches.length>pageSize?' · showing '+number.format(offset+1)+'–'+number.format(Math.min(offset+pageSize,matches.length)):'') : 'No matching populations. Try another river, species or subdistrict.';
+  $('results').replaceChildren(...matches.slice(offset,offset+pageSize).map(item=>{
     const button=elem('button',item.name);
     button.setAttribute('aria-pressed',String(selected?.id===item.id));
     button.append(elem('small',item.water+' · '+(item.area||'Unlisted area')+' · '+item.id));
@@ -45,6 +49,15 @@ function filterList() {
     return button;
   }));
 }
+function resetList() {
+  offset = 0;
+  filterList();
+}
+function changePage(direction) {
+  offset = Math.max(0,offset+direction*pageSize);
+  filterList();
+  $('results').firstElementChild?.focus();
+}
 function comparisonOptions() {
   const area=selected.area;
   const items=matching(index,$('compare-search').value,selected.species).filter(item=>item.id!==selected.id);
@@ -54,10 +67,10 @@ function comparisonOptions() {
   if(comparison && !options.includes(comparison)) options.unshift(comparison);
   $('compare').replaceChildren(new Option('Single population',''),...options.map(item=>new Option(item.name+' · '+item.id,item.id)));
   $('compare').value=comparison?.id||'';
-  $('compare-count').textContent=number.format(items.length)+' same-species matches. Same-subdistrict records appear first. Type a waterbody or ID to narrow the list.';
+  $('compare-count').textContent=number.format(items.length)+' same-species matches.'+(items.length>70?' Showing the first 70 plus any selected comparison outside that list.':'')+' Same-subdistrict records appear first. Type a waterbody or ID to narrow the list.';
 }
-function choose(id, second='', metric) {
-  if (selected && selected.id !== id) inspectedYear = null;
+function choose(id, second='', metric, restoring=false) {
+  if (!restoring && selected && selected.id !== id) inspectedYear = null;
   selected=byId.get(id)||byId.get(presets.adams.id)||index[0];
   comparison=byId.get(second);
   if(comparison===selected||comparison?.species!==selected.species) comparison=null;
@@ -80,6 +93,7 @@ function choosePreset(key) {
   $('species').value = '';
   $('area').value = '';
   $('period').value = key === 'adams' ? '25' : 'all';
+  offset = 0;
   choose(preset.id, '', preset.metric);
 }
 function urlForView() {
@@ -235,6 +249,7 @@ function display() {
 }
 async function update() {
   const token=++version;
+  $('link-warning').hidden=true;
   $('status').textContent='Loading selected history…';$('status').hidden=false;$('history').hidden=true;
   $('action-status').value='';
   try {
@@ -255,9 +270,11 @@ async function start() {
   for(const [id,prop] of [['species','species'],['area','area']]) {
     const values=[...new Set(index.map(item=>item[prop]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
     for(const val of values) $(id).add(new Option(val,val));
-    $(id).onchange=filterList;
+    $(id).onchange=resetList;
   }
-  $('search').oninput=filterList;
+  $('search').oninput=resetList;
+  $('previous-results').onclick=()=>changePage(-1);
+  $('next-results').onclick=()=>changePage(1);
   $('survey-season').oninput=event=>inspect(Number(event.target.value));
   $('survey-season').onchange=()=>window.history.replaceState(null,'',urlForView());
   for(const metric of metrics) $('metric').add(new Option(metric.name,metric.key));
@@ -282,10 +299,35 @@ async function start() {
   };
   $('raw').href=source.url;$('raw').hidden=false;
   $('provenance').textContent=number.format(source.rows)+' annual records across '+number.format(source.populations)+' DFO populations in the all-areas Pacific release, including BC, Yukon and transboundary waters. Analysis years '+source.years.join('–')+'. DFO edition '+source.edition+' · '+(source.retrieved ? 'Snapshot retrieved '+source.retrieved : 'Retrieval date unrecorded')+' · Site built '+source.build_date+'.';
-  if(['all','25','10'].includes(view.get('period'))) $('period').value=view.get('period');
-  else if (!view.has('series') && !view.has('compare') && !view.has('measure')) $('period').value='25';
-  await choose(view.get('series')||presets.adams.id,view.get('compare'),view.get('measure')||'adult');
-  if(view.get('series')===selected.id && !$('history').hidden && matchMedia('(max-width:760px)').matches) {
+  window.addEventListener('hashchange', () => {
+    if (new URLSearchParams(location.hash.slice(1)).has('series')) openView();
+  });
+  await openView();
+}
+async function openView() {
+  const view = new URLSearchParams(location.hash.slice(1));
+  const id = view.get('series') || presets.adams.id;
+  const requested = byId.get(id);
+  const other = byId.get(view.get('compare'));
+  const warnings = [];
+  if (!requested) warnings.push('The linked population is unavailable in this edition. Showing the default population.');
+  const validComparison = requested && other && other !== requested && other.species === requested.species;
+  if (view.has('compare') && !validComparison) warnings.push('The linked comparison is unavailable. Choose a different population of the same species.');
+  const measure = metrics.find(m=>m.key===view.get('measure'))?.key;
+  if (view.has('measure') && !measure) warnings.push('The linked measure is unavailable. Showing natural adult spawners.');
+  const period = view.get('period');
+  const validPeriod = ['all','25','10'].includes(period);
+  if (view.has('period') && !validPeriod) warnings.push('The linked year range is unavailable. Showing the entire record.');
+  $('period').value = validPeriod ? period : ['series','compare','measure','period'].some(key=>view.has(key)) ? 'all' : '25';
+  const year = /^\d{4}$/.test(view.get('year')) ? Number(view.get('year')) : null;
+  inspectedYear = year;
+  const token = version + 1;
+  await choose(id, validComparison ? other.id : '', measure || 'adult', true);
+  if (version !== token || $('history').hidden) return;
+  if (view.has('year') && year !== inspectedYear) warnings.push('The linked year is outside this view. Showing '+inspectedYear+'.');
+  $('link-warning').textContent = warnings.join(' ');
+  $('link-warning').hidden = warnings.length === 0;
+  if(!warnings.length && view.get('series')===selected.id && matchMedia('(max-width:760px)').matches) {
     $('title').focus({preventScroll:true});
     $('title').scrollIntoView({block:'start'});
   }
