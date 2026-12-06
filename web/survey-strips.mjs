@@ -8,6 +8,11 @@ const format = new Intl.NumberFormat('en-CA', {maximumFractionDigits: 3});
 function display(year) {
   const row = rows.get(year);
   slider.value = year;
+  const link = panel.querySelector('#inspect-explorer');
+  if (link) {
+    link.href = link.dataset.series + '&year=' + year;
+    link.textContent = 'Open ' + year + ' in the explorer';
+  }
   panel.querySelector('#survey-read-year').textContent = year;
   panel.querySelector('#survey-read-info').textContent = row
     ? 'Adult presence: ' + row[5] + ' · Enumeration method: ' + row[6]

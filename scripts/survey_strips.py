@@ -31,7 +31,7 @@ def plot(values, maximum, key):
 <path class="strip-cursor" d="M0 0v48" transform="translate({width-5} 0)"/></svg>'''
 
 
-def survey_strips(rows, measures, source, name, format_number, *, interactive=True):
+def survey_strips(rows, measures, source, name, format_number, *, interactive=True, explorer_url=None, measure=None):
     first, last = rows[0][0], rows[-1][0]
     by_year = {row[0]: row for row in rows}
     maximum = max((v for row in rows for v in row[1:5] if v is not None), default=0)
@@ -45,6 +45,9 @@ def survey_strips(rows, measures, source, name, format_number, *, interactive=Tr
     samples = [[*row[:5], source['presence'][row[5]].capitalize() or 'Unreported',
                 source['methods'][row[6]] or 'Unreported'] for row in rows]
     payload = json.dumps(samples, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+    action = (f'<p class="year-action"><a id="inspect-explorer" data-series="{escape(explorer_url)}" '
+              f'href="{escape(explorer_url)}&amp;year={last}">Open {last} in the explorer</a> '
+              f'· {escape(measure)}</p>') if explorer_url else ''
     scripts = (f'<script type="application/json" id="survey-data">{payload}</script>'
                '<script type="module" src="../../survey-strips.mjs"></script>') if interactive else ''
     return f'''<section id="survey-strips" aria-labelledby="strips-title">
@@ -56,6 +59,6 @@ def survey_strips(rows, measures, source, name, format_number, *, interactive=Tr
 <div class="strips-axis" aria-hidden="true"><span>{first}</span><span>{(first+last)//2}</span><span>{last}</span></div>
 <div class="strips-control" hidden><label for="survey-year">Inspect a year</label><input type="range" id="survey-year" min="{first}" max="{last}" value="{last}" step="1"></div>
 <div class="strips-reading"><strong id="survey-read-year">{last}</strong><span id="survey-read-info">Adult presence: {escape(samples[-1][5])} · Enumeration method: {escape(samples[-1][6])}</span></div>
-<ul class="strips-legend" aria-label="Chart symbols"><li class="zero-key">Reported zero</li><li class="blank-key">Blank estimate</li><li class="absent-key">No survey row</li></ul>
+{action}<ul class="strips-legend" aria-label="Chart symbols"><li class="zero-key">Reported zero</li><li class="blank-key">Blank estimate</li><li class="absent-key">No survey row</li></ul>
 <p class="strips-foot">Estimates can overlap across measures. Read each row separately. Methods and survey effort can change between years.</p>
 {scripts}</section>'''

@@ -114,3 +114,8 @@ header{flex-wrap:wrap}
 #leaders span{height:.48rem;background:var(--salmon);border-radius:.15rem}
 #leaders small{color:var(--ink)}
 @media(max-width:620px){#leaders a:has(strong){grid-template-columns:1fr}}
+.profile-page .season-links{display:flex;flex-wrap:wrap;gap:.65rem 1.2rem;align-items:center}
+.profile-page .season-links a:first-child{background:#164c43;color:#fff;padding:.65rem .85rem;border-radius:.4rem}
+.profile-page .peak-note{border-left:4px solid #b44e2c;padding:.6rem 1rem;background:#f8eee4;color:#183e37}
+#survey-strips .year-action{color:#e3ece3}
+#survey-strips .year-action a{display:inline-block;color:#163e34;background:#f6d4ad;padding:.55rem .8rem;border-radius:.35rem}

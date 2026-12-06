@@ -112,6 +112,15 @@ def main():
                 assert profile.locator("#survey-year").input_value() == "2015"
                 assert profile.locator(".strip-adult .strip-value").inner_text() == "137"
                 assert profile.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                profile.locator('#inspect-explorer').click()
+                profile.wait_for_function("document.querySelector('#survey-season').value === '2015'")
+                assert 'series=47954-54281' in profile.url and 'measure=adult' in profile.url
+                profile.goto(root + 'series/47954-54281/')
+                peak = profile.locator('.peak-note a')
+                year = peak.inner_text().split()[-1]
+                peak.click()
+                profile.wait_for_function("y => document.querySelector('#survey-season').value === y", arg=year)
+                assert "year=" + year in profile.url
                 static = browser.new_page(java_script_enabled=False)
                 static.goto(root)
                 assert static.locator(".survey-strip svg").count() == 4

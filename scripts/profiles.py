@@ -56,6 +56,8 @@ def write_page(stage, path, title, intro, body, breadcrumbs, app):
     markup = f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)} · Salmon Lines</title><meta name="description" content="{escape(intro, quote=True)}">
+<meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(intro, quote=True)}">
+<meta property="og:url" content="{escape(url, quote=True)}"><meta property="og:type" content="article">
 <link rel="canonical" href="{escape(url, quote=True)}"><link rel="stylesheet" href="{relative}style.css">
 <link rel="icon" href="{relative}icon.svg"></head><body class="profile-page">
 <a class="skip" href="#main">Skip to results</a><header><a href="/">CoolCode.ca</a><nav>{nav}</nav></header>
@@ -79,7 +81,17 @@ def profile_body(item, rows, series, pos, source, app, siblings):
     previous, latest = observed[-2:]
     intro = (f"DFO estimated {number(latest[pos])} fish in {latest[0]} and {number(previous[pos])} in {previous[0]} "
              f"for {name} using its {label.lower()} measure.")
-    body = '<p>' + link(explorer(app, identity, pos), f"Open the {label.lower()} series in Salmon Lines") + '</p>'
+    target = explorer(app, identity, pos)
+    peak = max(row[pos] for row in observed)
+    peak_years = [row[0] for row in observed if row[pos] == peak]
+    peak_year = peak_years[-1]
+    peak_note = f' (last of {len(peak_years)} tied years)' if len(peak_years)>1 else ''
+    body = (f'<nav class="season-links" aria-label="Explore {escape(label.lower())}">'
+            + link(target + '&year=' + str(latest[0]), f"Open the {label.lower()} series in Salmon Lines")
+            + link('#observations', 'Recent surveys') + link('#population-source', 'DFO source') + '</nav>'
+            + f'<p class="peak-note">Highest recorded estimate for {escape(label.lower())} '
+            + link(target + '&year=' + str(peak_year), f'{number(peak)} fish in {peak_year}')
+            + peak_note + '. This compares years with numerical estimates in this record.</p>')
     body += (f'<p>{escape(definition)} DFO recorded a numerical estimate in {len(observed)} seasons from '
              f'{observed[0][0]} to {latest[0]} on this measure.</p>')
     method = source["methods"][latest[6]]
@@ -90,7 +102,7 @@ def profile_body(item, rows, series, pos, source, app, siblings):
         body += (f'<p>The most recent survey row is for {last_observation[0]}. It has no numerical estimate '
                  'for this measure.</p>')
 
-    body += survey_strips(rows, MEASURES, source, name, number)
+    body += survey_strips(rows, MEASURES, source, name, number, explorer_url=target, measure=label)
 
     # Show recent actual records, retaining the two comparison years if recent observations have gaps.
     selected_years = {r[0] for r in rows[-8:]} | {latest[0], previous[0]}
@@ -100,9 +112,10 @@ def profile_body(item, rows, series, pos, source, app, siblings):
             continue
         presence = source["presence"][row[5]] or "Unreported"
         method = source["methods"][row[6]] or "Unreported"
-        cells.append(f'<tr><th scope="row">{row[0]}</th><td>{number(row[pos])}</td>'
+        year_link = link(target + '&year=' + str(row[0]), str(row[0]))
+        cells.append(f'<tr><th scope="row">{year_link}</th><td>{number(row[pos])}</td>'
                      f'<td>{escape(presence.capitalize())}</td><td>{escape(method)}</td></tr>')
-    body += ('<h2>Survey observations</h2><div class="table-wrap"><table><caption>' + escape(label)
+    body += ('<h2 id="observations">Recent survey observations</h2><p>Select a year to inspect this population and measure in the full explorer.</p><div class="table-wrap"><table><caption>' + escape(label)
              + ', estimated fish by DFO analysis year</caption><thead><tr><th scope="col">Year</th>'
              '<th scope="col">Estimate</th><th scope="col">Adult presence</th>'
              '<th scope="col">Enumeration method</th></tr></thead><tbody>' + ''.join(cells) + '</tbody></table></div>'
@@ -116,7 +129,7 @@ def profile_body(item, rows, series, pos, source, app, siblings):
                      + f' — {number(last[alt])} fish in {last[0]}.</li>')
     if other:
         body += '<h2>Other published measures</h2><ul>' + ''.join(other) + '</ul>'
-    body += (f'<h2>Population and source</h2><p>DFO population {population}, waterbody feature {feature} '
+    body += (f'<h2 id="population-source">Population and source</h2><p>DFO population {population}, waterbody feature {feature} '
              f'({escape(water)}), subdistrict {escape(area or "unreported")}.')
     if run:
         body += ' DFO identifies the run as ' + escape(run) + '.'
