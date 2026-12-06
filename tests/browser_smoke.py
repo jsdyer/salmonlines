@@ -129,7 +129,21 @@ def main():
                 assert static.locator(".strip-adult .strip-value").inner_text() == "191"
                 assert static.locator(".survey-strip svg").count() == 4
                 assert static.locator(".strips-control").is_hidden()
+                static.goto(root + 'atlantic/')
+                assert static.locator('.station').count() == 36
                 static.close()
+                coast = browser.new_page(viewport={'width':320,'height':800})
+                coast.goto(root + 'atlantic/#site-6')
+                coast.locator('#site-6[open]').wait_for()
+                coast.locator('#region').select_option('Nova Scotia')
+                assert coast.locator('.station:visible').count() == 2
+                coast.locator('#river-name').fill('LaHave')
+                assert coast.locator('.station:visible').count() == 1
+                coast.locator('#choose a[href="#sandhill-river"]').click()
+                coast.locator('#sandhill-river[open]').wait_for()
+                assert '6,811' in coast.locator('#sandhill-river').inner_text()
+                assert coast.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                coast.close()
                 profile.close()
                 page.locator("#compare-panel summary").click()
                 page.locator("#compare-search").fill("Nathan Creek")

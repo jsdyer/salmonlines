@@ -1,0 +1,939 @@
+{
+  "reviewed": "2026-12-06",
+  "maritime": {
+    "1": {
+      "river": "Restigouche River",
+      "name": "Upsalquitch Protection Barrier",
+      "groups": [
+        [
+          700,
+          282,
+          349,
+          null,
+          285,
+          165,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          666,
+          269,
+          287,
+          null,
+          818,
+          289,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "2": {
+      "river": "Restigouche River",
+      "name": "Little Main Counting Fence",
+      "groups": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "3": {
+      "river": "Jacquet River",
+      "name": "Jacquet River Protection Barrier",
+      "groups": [
+        [
+          243,
+          75,
+          200,
+          92,
+          266,
+          215,
+          89,
+          80,
+          87,
+          185,
+          97,
+          132,
+          null,
+          42,
+          null,
+          122
+        ],
+        [
+          354,
+          194,
+          145,
+          83,
+          241,
+          156,
+          179,
+          155,
+          45,
+          85,
+          64,
+          27,
+          null,
+          9,
+          null,
+          59
+        ]
+      ]
+    },
+    "4": {
+      "river": "Nepisiguit River",
+      "name": "Nepisiguit Counting Fence",
+      "groups": [
+        [
+          null,
+          117,
+          119,
+          104,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          179,
+          87,
+          175,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "5": {
+      "river": "Miramichi River",
+      "name": "Northwest Protection Barrier",
+      "groups": [
+        [
+          298,
+          163,
+          252,
+          66,
+          98,
+          91,
+          120,
+          119,
+          55,
+          null,
+          98,
+          100,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          996,
+          238,
+          240,
+          202,
+          310,
+          290,
+          137,
+          121,
+          165,
+          null,
+          193,
+          121,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "6": {
+      "river": "Miramichi River",
+      "name": "Northwest Cassilis Trapnet",
+      "groups": [
+        [
+          491,
+          236,
+          203,
+          94,
+          339,
+          590,
+          693,
+          527,
+          95,
+          null,
+          168,
+          208,
+          81,
+          125,
+          28,
+          95
+        ],
+        [
+          1211,
+          266,
+          401,
+          117,
+          1382,
+          528,
+          938,
+          451,
+          347,
+          null,
+          368,
+          202,
+          62,
+          31,
+          174,
+          152
+        ]
+      ]
+    },
+    "7": {
+      "river": "Miramichi River",
+      "name": "Southwest Millerton Trapnet",
+      "groups": [
+        [
+          760,
+          596,
+          383,
+          592,
+          544,
+          776,
+          584,
+          670,
+          177,
+          null,
+          305,
+          417,
+          null,
+          202,
+          75,
+          199
+        ],
+        [
+          2089,
+          535,
+          468,
+          746,
+          1356,
+          1030,
+          997,
+          596,
+          531,
+          null,
+          939,
+          554,
+          null,
+          52,
+          331,
+          283
+        ]
+      ]
+    },
+    "8": {
+      "river": "Miramichi River",
+      "name": "Dungarvon Protection Barrier",
+      "groups": [
+        [
+          327,
+          135,
+          292,
+          83,
+          232,
+          152,
+          136,
+          93,
+          91,
+          70,
+          131,
+          95,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          712,
+          169,
+          244,
+          114,
+          328,
+          211,
+          138,
+          113,
+          124,
+          88,
+          106,
+          66,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "9": {
+      "river": "Miramichi River",
+      "name": "Southwest Juniper Barrier",
+      "groups": [
+        [
+          null,
+          339,
+          219,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          150,
+          136,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "10": {
+      "river": "Saint John River",
+      "name": "Mactaquac Dam",
+      "groups": [
+        [
+          690,
+          209,
+          134,
+          77,
+          95,
+          184,
+          179,
+          63,
+          192,
+          146,
+          64,
+          89,
+          31,
+          50,
+          17,
+          88
+        ],
+        [
+          985,
+          84,
+          291,
+          134,
+          626,
+          498,
+          323,
+          446,
+          507,
+          346,
+          219,
+          151,
+          52,
+          129,
+          379,
+          467
+        ]
+      ]
+    },
+    "11": {
+      "river": "Saint John River",
+      "name": "Fishway Tinker Dam",
+      "groups": [
+        [
+          28,
+          29,
+          7,
+          1,
+          0,
+          2,
+          1,
+          0,
+          6,
+          3,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          23,
+          5,
+          2,
+          0,
+          6,
+          5,
+          2,
+          5,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "12": {
+      "river": "Saint John River",
+      "name": "Nashwaak River Counting Fence",
+      "groups": [
+        [
+          236,
+          40,
+          39,
+          15,
+          30,
+          63,
+          43,
+          31,
+          45,
+          null,
+          23,
+          12,
+          1,
+          2,
+          9,
+          null
+        ],
+        [
+          413,
+          17,
+          55,
+          48,
+          197,
+          336,
+          75,
+          90,
+          120,
+          null,
+          85,
+          29,
+          4,
+          8,
+          90,
+          null
+        ]
+      ]
+    },
+    "13": {
+      "river": "Magaguadavic River",
+      "name": "St. George Fishway",
+      "groups": [
+        [
+          11,
+          1,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          null
+        ],
+        [
+          8,
+          null,
+          3,
+          7,
+          6,
+          2,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          null
+        ]
+      ]
+    },
+    "14": {
+      "river": "St. Croix River",
+      "name": "Milltown Fishway",
+      "groups": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "15": {
+      "river": "Sackville River",
+      "name": "Sackville River Counting Fence",
+      "groups": [
+        [
+          11,
+          6,
+          3,
+          3,
+          2,
+          2,
+          6,
+          1,
+          0,
+          0,
+          3,
+          5,
+          null,
+          2,
+          2,
+          4
+        ],
+        [
+          40,
+          9,
+          5,
+          7,
+          29,
+          11,
+          29,
+          6,
+          18,
+          4,
+          43,
+          10,
+          null,
+          21,
+          0,
+          16
+        ]
+      ]
+    },
+    "16": {
+      "river": "LaHave River",
+      "name": "Morgan Falls Fishway",
+      "groups": [
+        [
+          77,
+          38,
+          111,
+          21,
+          19,
+          39,
+          26,
+          53,
+          11,
+          null,
+          13,
+          87,
+          44,
+          29,
+          16,
+          null
+        ],
+        [
+          294,
+          29,
+          75,
+          43,
+          160,
+          19,
+          192,
+          27,
+          144,
+          null,
+          163,
+          59,
+          33,
+          34,
+          121,
+          null
+        ]
+      ]
+    }
+  },
+  "nl": [
+    {
+      "area": "SFA 4",
+      "name": "Exploits River (Bishop's Falls)",
+      "cutoff": "September 6",
+      "note": "",
+      "counts": [
+        23131,
+        25500,
+        25553,
+        10258,
+        19281
+      ]
+    },
+    {
+      "area": "SFA 4",
+      "name": "Rattling Brook",
+      "cutoff": "September 6",
+      "note": "Fence operating since 2014.",
+      "counts": [
+        319,
+        615,
+        430,
+        null,
+        404
+      ]
+    },
+    {
+      "area": "SFA 4",
+      "name": "Campbellton River",
+      "cutoff": "September 6",
+      "note": "Fence operating since 1993.",
+      "counts": [
+        1436,
+        2177,
+        3173,
+        null,
+        1083
+      ]
+    },
+    {
+      "area": "SFA 4",
+      "name": "Salmon Brook",
+      "cutoff": "September 6",
+      "note": "No 2014 data.",
+      "counts": [
+        1053,
+        734,
+        1058,
+        871,
+        751
+      ]
+    },
+    {
+      "area": "SFA 5",
+      "name": "Middle Brook",
+      "cutoff": "September 6",
+      "note": "",
+      "counts": [
+        1517,
+        1767,
+        1962,
+        862,
+        1297
+      ]
+    },
+    {
+      "area": "SFA 5",
+      "name": "Lower Terra Nova River",
+      "cutoff": "September 6",
+      "note": "No 2000 data.",
+      "counts": [
+        3135,
+        3347,
+        3301,
+        1323,
+        3200
+      ]
+    },
+    {
+      "area": "SFA 5",
+      "name": "Northwest River",
+      "cutoff": "August 31",
+      "note": "Fence operating since 2017. No 2020 data.",
+      "counts": [
+        476,
+        853,
+        910,
+        null,
+        906
+      ]
+    },
+    {
+      "area": "SFA 9",
+      "name": "Rocky River",
+      "cutoff": "August 26",
+      "note": "Fence operating since 1987.",
+      "counts": [
+        142,
+        202,
+        371,
+        214,
+        104
+      ]
+    },
+    {
+      "area": "SFA 10",
+      "name": "Northeast River (Placentia)",
+      "cutoff": "September 6",
+      "note": "Missing 2003–14.",
+      "counts": [
+        154,
+        320,
+        615,
+        520,
+        245
+      ]
+    },
+    {
+      "area": "SFA 10",
+      "name": "Come By Chance River",
+      "cutoff": "September 2",
+      "note": "Recent fence. DFO has no generation average.",
+      "counts": [
+        181,
+        null,
+        null,
+        null,
+        62
+      ]
+    },
+    {
+      "area": "SFA 10",
+      "name": "Bay de L'Eau",
+      "cutoff": "September 2",
+      "note": "Recent fence. DFO has no generation average.",
+      "counts": [
+        604,
+        null,
+        null,
+        null,
+        316
+      ]
+    },
+    {
+      "area": "SFA 11",
+      "name": "Garnish River",
+      "cutoff": "August 10",
+      "note": "Fence operating since 2015.",
+      "counts": [
+        490,
+        359,
+        369,
+        null,
+        524
+      ]
+    },
+    {
+      "area": "SFA 11",
+      "name": "Conne River",
+      "cutoff": "August 29",
+      "note": "Fence operating since 1986.",
+      "counts": [
+        269,
+        333,
+        1891,
+        6143,
+        585
+      ]
+    },
+    {
+      "area": "SFA 13",
+      "name": "Harry's River",
+      "cutoff": "August 29",
+      "note": "The fence moved upstream to Gallants in 2022. Operations began in 2003, with 2020 missing and only part of 2021 counted.",
+      "counts": [
+        1009,
+        1502,
+        2562,
+        null,
+        1239
+      ]
+    },
+    {
+      "area": "SFA 14A",
+      "name": "Torrent River",
+      "cutoff": "August 30",
+      "note": "",
+      "counts": [
+        3566,
+        3475,
+        4155,
+        2041,
+        3588
+      ]
+    },
+    {
+      "area": "SFA 14A",
+      "name": "Western Arm Brook",
+      "cutoff": "September 4",
+      "note": "",
+      "counts": [
+        852,
+        909,
+        1131,
+        139,
+        880
+      ]
+    },
+    {
+      "area": "SFA 1",
+      "name": "English River",
+      "cutoff": "September 6",
+      "note": "Fence operating since 1999.",
+      "counts": [
+        2368,
+        838,
+        614,
+        null,
+        1076
+      ]
+    },
+    {
+      "area": "SFA 2",
+      "name": "Sandhill River",
+      "cutoff": "August 28",
+      "note": "Missing 1988–93, 1997–2001 and 2020.",
+      "counts": [
+        6811,
+        3731,
+        3817,
+        3509,
+        3744
+      ]
+    },
+    {
+      "area": "SFA 2",
+      "name": "Muddy Bay Brook",
+      "cutoff": "August 28",
+      "note": "Fence operating since 2003. No 2010 data.",
+      "counts": [
+        330,
+        296,
+        329,
+        null,
+        172
+      ]
+    },
+    {
+      "area": "SFA 2",
+      "name": "Southwest Brook",
+      "cutoff": "August 28",
+      "note": "Fence operating since 2003.",
+      "counts": [
+        194,
+        110,
+        249,
+        null,
+        5
+      ]
+    }
+  ]
+}

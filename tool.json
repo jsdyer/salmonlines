@@ -1,7 +1,7 @@
 {
   "id": "salmonlines",
   "title": "Salmon Lines",
-  "description": "Rank Pacific salmon returns by river, species and year. Compare peak or recent DFO estimates and open the survey behind each number.",
+  "description": "Compare Pacific salmon spawning estimates by river and year, or explore Atlantic salmon counts at 36 monitoring sites in Eastern Canada.",
   "category": "explorers",
   "tags": [
     "British Columbia",
@@ -12,7 +12,13 @@
     "escapement",
     "salmon rankings",
     "spawning",
-    "Fraser"
+    "Fraser",
+    "Atlantic salmon",
+    "Nova Scotia",
+    "New Brunswick",
+    "Newfoundland and Labrador",
+    "grilse",
+    "fishway"
   ],
   "icon": "activity",
   "url": "/salmonlines/",
@@ -21,7 +27,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "DFO’s NuSEDS records spawning estimates by population, waterbody and year, with separate fields for adult spawners and total returns.",
+    "detail": "Monthly checks cover Pacific NuSEDS estimates. The separate 2026 Atlantic edition shows DFO station counts by size in the Maritimes and site totals in Newfoundland and Labrador.",
     "probes": [
       {
         "url": "https://coolcode.ca/salmonlines/data/source.json",

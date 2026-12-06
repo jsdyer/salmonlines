@@ -1,19 +1,19 @@
 <!doctype html>
 <html lang="en-CA">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pacific Salmon Returns, Rankings &amp; River Records · CoolCode</title><meta name="description" content="{{DESCRIPTION}}">
+<title>Pacific Salmon Returns and Atlantic Salmon River Counts · CoolCode</title><meta name="description" content="{{DESCRIPTION}}">
 <meta name="theme-color" content="#183f3d"><link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <noscript><style>.presets,.desk{display:none}</style></noscript>
 </head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to explorer</a>
-<header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="./rankings/">Biggest returns</a><a href="./series/">Population profiles</a><a href="#sources">Data &amp; methods</a></header>
+<header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="./rankings/">Pacific rankings</a><a href="./series/">Population profiles</a><a href="#sources">Data &amp; methods</a></header>
 <div class="mast"><div><p class="kicker">DFO Pacific Region · NuSEDS</p><h1>{{TITLE}}</h1>
-<p>How many salmon came back to spawn? Explore DFO’s estimates by river and year.</p></div>
+<p>Explore Pacific spawning estimates below. On the East Coast, <a href="./atlantic/">browse Atlantic salmon counts at 36 stations</a> in Nova Scotia, New Brunswick, Newfoundland and Labrador.</p></div>
 </div>
 <main id="main">
 <noscript><!-- DEFAULT_SURVEY --><p><a href="./series/">Browse population profiles and survey charts</a></p></noscript>
-<div class="presets"><a class="rank-link" href="./rankings/">Rank salmon returns →</a><strong>Explore a river</strong><button data-preset="adams">Adams River sockeye</button><button data-preset="yorkson">Yorkson Creek coho</button><button data-preset="nathan">Nathan Creek coho</button><button data-preset="chilliwack">Chilliwack River coho</button><label class="river-picker">Explore a river<select id="river-picker"><option value="" disabled>Another population</option></select></label><a href="#finder">Find another population</a></div>
+<div class="presets"><a class="rank-link" href="./rankings/">Rank Pacific returns →</a><strong>Explore a river</strong><button data-preset="adams">Adams River sockeye</button><button data-preset="yorkson">Yorkson Creek coho</button><button data-preset="nathan">Nathan Creek coho</button><button data-preset="chilliwack">Chilliwack River coho</button><label class="river-picker">Explore a river<select id="river-picker"><option value="" disabled>Another population</option></select></label><a href="#finder">Find another population</a></div>
 <div class="desk">
 
 <section class="view" aria-label="Interactive annual returns"><p id="link-warning" role="status" hidden></p><p id="status" role="status">Loading the DFO population index…</p>

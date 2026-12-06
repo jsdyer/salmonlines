@@ -7,6 +7,7 @@ import re
 from urllib.parse import urlencode
 from xml.etree import ElementTree as ET
 
+import atlantic
 from survey_strips import survey_strips
 
 MIN_YEARS = 10
@@ -205,7 +206,7 @@ def publish_rankings(stage, app, source, index, estimates):
     <script type="module" src="../rankings.mjs"></script>"""
     return write_page(stage, "rankings", "Biggest Pacific salmon returns by river and year",
                       "Rank DFO estimates by population. Find record spawning seasons, compare a single year or see the latest estimate for each run.",
-                      body, [(app, "Salmon Lines explorer"), ("../series/", "Population profiles")], app)
+                      body, [(app, "Salmon Lines explorer"), ("../atlantic/", "Atlantic counts"), ("../series/", "Population profiles")], app)
 
 
 def publish_profiles(stage, tool, source):
@@ -243,7 +244,7 @@ def publish_profiles(stage, tool, source):
     (data / "index.json").write_text(json.dumps(browser_index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     directory = "series"
-    nav_root = [(app, "Salmon Lines explorer"), (app + "rankings/", "Rank salmon returns")]
+    nav_root = [(app, "Salmon Lines explorer"), (app+"atlantic/", "Atlantic counts"), (app + "rankings/", "Rank salmon returns")]
     nav_directory = [*nav_root, (app + directory + "/", "Population profiles")]
     listing = '<ul>' + ''.join('<li>' + link('./' + species_path(sp).split('/')[1] + '/', f"{sp} · {len(items):,}") + '</li>'
                                for sp, items in sorted(by_species.items())) + '</ul>'
@@ -271,6 +272,7 @@ def publish_profiles(stage, tool, source):
         nav = [*nav_directory, ('../' + species_path(item[3]).split('/')[1] + '/', item[3] + ' populations')]
         urls.append(write_page(stage, directory + '/' + identity, title, intro, body, nav, app))
     urls.append(publish_rankings(stage, app, source, index, estimates))
+    urls.append(atlantic.publish(stage, app, write_page))
     sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for url in urls:
         ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = url

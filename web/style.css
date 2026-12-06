@@ -129,3 +129,23 @@ body[data-tool-id] .mast h1{display:flex;align-items:center;gap:.7rem;font-size:
 .profile-page header nav a:first-child{display:inline-flex;align-items:center;gap:.5rem}
 .profile-page header nav a:first-child:before{content:"";width:36px;height:36px;background:url(./icon.svg) center/contain no-repeat}
 @media(max-width:760px){header{gap:.4rem 1rem}.mast .kicker{font-size:.68rem}.presets a.rank-link{justify-self:stretch;text-align:center}.river-picker select{min-height:2.65rem}}
+
+/* Atlantic station counts have their own units, dates and scales. */
+.coast-note {border-left:4px solid var(--salmon);padding:.45rem 1rem;background:#f8eee4}
+#station-filters:not([hidden]) {display:flex;align-items:end;gap:.75rem;flex-wrap:wrap}
+#station-filters label {display:grid;gap:.3rem;min-width:0}
+#station-filters :is(input,select,button) {min-height:44px;max-width:100%}
+.coast[hidden],.station[hidden] {display:none}
+.coast .station {background:white;border:1px solid var(--rule);padding:.8rem;margin:.55rem 0;scroll-margin-top:5rem}
+.station summary {cursor:pointer;color:var(--green);font-size:1.05rem}
+.station summary span {display:block;color:var(--ink);font-weight:400;font-size:.95rem}
+.station[open] summary {margin-bottom:.8rem}
+.fish-year,.fish-total {display:grid;align-items:center;gap:.65rem;padding:.35rem 0;border-top:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.fish-year {grid-template-columns:3rem repeat(2,minmax(0,1fr))}
+.fish-total {grid-template-columns:minmax(6rem,10rem) minmax(0,1fr)}
+.fish-bar {display:grid;gap:.25rem;grid-template-columns:5rem minmax(0,1fr);align-items:center}
+.fish-bar span {background:#eff1ec;height:.85rem}
+.fish-bar i {display:block;height:100%;background:var(--green)}
+.fish-bar.small-fish i {background:var(--salmon)}
+.fish-bar.mean i {background:#53677f}
+@media(max-width:40rem){.fish-bar{grid-template-columns:1fr}.fish-year,.fish-total{font-size:.9rem;gap:.4rem}}
