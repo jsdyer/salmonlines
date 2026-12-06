@@ -119,3 +119,13 @@ header{flex-wrap:wrap}
 .profile-page .peak-note{border-left:4px solid #b44e2c;padding:.6rem 1rem;background:#f8eee4;color:#183e37}
 #survey-strips .year-action{color:#e3ece3}
 #survey-strips .year-action a{display:inline-block;color:#163e34;background:#f6d4ad;padding:.55rem .8rem;border-radius:.35rem}
+
+:root{--green:#16423f;--salmon:#a53e24;--soft:#e2ede6;--paper:#f7f7ed}
+header{padding-block:.7rem;align-items:center}
+body[data-tool-id] .mast{padding-block:.85rem 1rem}
+body[data-tool-id] .mast h1{display:flex;align-items:center;gap:.7rem;font-size:clamp(2.1rem,4vw,3.75rem);margin:.35rem 0}
+.mast h1:before{content:"";width:1.12em;height:1.12em;background:url(./icon.svg) center/contain no-repeat}
+.presets{border-top:3px solid var(--salmon)}
+.profile-page header nav a:first-child{display:inline-flex;align-items:center;gap:.5rem}
+.profile-page header nav a:first-child:before{content:"";width:36px;height:36px;background:url(./icon.svg) center/contain no-repeat}
+@media(max-width:760px){header{gap:.4rem 1rem}.mast .kicker{font-size:.68rem}.presets a.rank-link{justify-self:stretch;text-align:center}.river-picker select{min-height:2.65rem}}
